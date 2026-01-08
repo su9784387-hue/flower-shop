@@ -1,0 +1,613 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>花时间 - 法式乡村风花店</title>
+    <!-- Tailwind CSS v3 -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Font Awesome -->
+    <link href="https://cdn.jsdelivr.net/npm/font-awesome@4.7.0/css/font-awesome.min.css" rel="stylesheet">
+    <!-- AOS 动画库 -->
+    <link href="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.css" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.js"></script>
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'rose-pink': '#F8C3CD',
+                        'soft-pink': '#FADBD8',
+                        'cream': '#FDF2E9',
+                        'mist-green': '#E8F1ED',
+                        'dusty-blue': '#D6EAF8',
+                        'terracotta': '#E67E22',
+                        'sage': '#9CAF88'
+                    },
+                    fontFamily: {
+                        'playfair': ['Playfair Display', 'serif'],
+                        'montserrat': ['Montserrat', 'sans-serif'],
+                        'cursive': ['Dancing Script', 'cursive']
+                    },
+                    boxShadow: {
+                        'soft': '0 4px 20px rgba(0, 0, 0, 0.05)',
+                        'hover': '0 10px 30px rgba(0, 0, 0, 0.1)'
+                    }
+                }
+            }
+        }
+    </script>
+    <style type="text/tailwindcss">
+        @layer utilities {
+            .text-shadow-sm {
+                text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.1);
+            }
+            .text-shadow {
+                text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.15);
+            }
+            .bg-texture {
+                background-image: url("data:image/svg+xml,%3Csvg width='100' height='100' viewBox='0 0 100 100' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M11 18c3.866 0 7-3.134 7-7s-3.134-7-7-7-7 3.134-7 7 3.134 7 7 7zm48 25c3.866 0 7-3.134 7-7s-3.134-7-7-7-7 3.134-7 7 3.134 7 7 7zm-43-7c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zm63 31c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zM34 90c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zm56-76c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zM12 86c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm28-65c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm23-11c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm-6 60c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm29 22c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zM32 63c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm57-13c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm-9-21c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM60 91c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM35 41c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM12 60c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2z' fill='%23f8c3cd' fill-opacity='0.05' fill-rule='evenodd'/%3E%3C/svg%3E");
+            }
+            .glass-effect {
+                background: rgba(255, 255, 255, 0.7);
+                backdrop-filter: blur(10px);
+                -webkit-backdrop-filter: blur(10px);
+            }
+            .clip-path-slant {
+                clip-path: polygon(0 0, 100% 0, 100% 85%, 0 100%);
+            }
+            .handwritten-line {
+                position: relative;
+            }
+            .handwritten-line::after {
+                content: "";
+                position: absolute;
+                bottom: -10px;
+                left: 0;
+                right: 0;
+                height: 2px;
+                background-image: url("data:image/svg+xml,%3Csvg width='100' height='4' viewBox='0 0 100 4' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M0,2 C20,0 30,4 50,2 C70,0 80,4 100,2' stroke='%23F8C3CD' fill='none' stroke-width='2'/%3E%3C/svg%3E");
+                background-repeat: repeat-x;
+                background-size: 100px 4px;
+            }
+        }
+    </style>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400;500;600;700&family=Montserrat:wght@300;400;500;600&family=Playfair+Display:wght@400;500;600;700&display=swap');
+        
+        html {
+            scroll-behavior: smooth;
+        }
+        
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background-color: #FDF2E9;
+            color: #333;
+        }
+        
+        h1, h2, h3, h4 {
+            font-family: 'Playfair Display', serif;
+        }
+        
+        .cursive {
+            font-family: 'Dancing Script', cursive;
+        }
+        
+        .flower-card {
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        
+        .flower-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        }
+        
+        .btn-primary {
+            background-color: #F8C3CD;
+            color: #fff;
+            transition: all 0.3s ease;
+        }
+        
+        .btn-primary:hover {
+            background-color: #F5A9BC;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(248, 195, 205, 0.4);
+        }
+        
+        .btn-secondary {
+            background-color: #fff;
+            color: #F8C3CD;
+            border: 1px solid #F8C3CD;
+            transition: all 0.3s ease;
+        }
+        
+        .btn-secondary:hover {
+            background-color: #F8C3CD;
+            color: #fff;
+        }
+        
+        .floating-btn {
+            animation: float 3s ease-in-out infinite;
+        }
+        
+        @keyframes float {
+            0% {
+                transform: translateY(0px);
+            }
+            50% {
+                transform: translateY(-10px);
+            }
+            100% {
+                transform: translateY(0px);
+            }
+        }
+        
+        .toast {
+            position: fixed;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            background-color: rgba(0, 0, 0, 0.8);
+            color: white;
+            padding: 10px 20px;
+            border-radius: 5px;
+            z-index: 1000;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+        
+        .toast.show {
+            opacity: 1;
+        }
+        
+        /* 瀑布流布局 */
+        .masonry-container {
+            column-count: 1;
+            column-gap: 20px;
+        }
+        
+        @media (min-width: 768px) {
+            .masonry-container {
+                column-count: 2;
+            }
+        }
+        
+        @media (min-width: 1024px) {
+            .masonry-container {
+                column-count: 3;
+            }
+        }
+        
+        .masonry-item {
+            break-inside: avoid;
+            margin-bottom: 20px;
+        }
+    </style>
+</head>
+<body class="bg-cream bg-texture">
+    <!-- 导航栏 -->
+    <nav class="fixed top-0 left-0 right-0 z-50 glass-effect border-b border-rose-pink/20">
+        <div class="container mx-auto px-4 py-3 flex justify-between items-center">
+            <a href="#" class="text-2xl font-cursive text-rose-pink font-bold">花时间</a>
+            <div class="hidden md:flex space-x-8">
+                <a href="#home" class="text-gray-700 hover:text-rose-pink transition-colors">首页</a>
+                <a href="#flowers" class="text-gray-700 hover:text-rose-pink transition-colors">花品</a>
+                <a href="#story" class="text-gray-700 hover:text-rose-pink transition-colors">故事</a>
+                <a href="#process" class="text-gray-700 hover:text-rose-pink transition-colors">订花</a>
+                <a href="#reviews" class="text-gray-700 hover:text-rose-pink transition-colors">反馈</a>
+            </div>
+            <button class="md:hidden text-gray-700 focus:outline-none" id="menu-toggle">
+                <i class="fa fa-bars text-xl"></i>
+            </button>
+        </div>
+        <!-- 移动端菜单 -->
+        <div class="md:hidden hidden bg-white shadow-soft absolute w-full" id="mobile-menu">
+            <div class="container mx-auto px-4 py-3 flex flex-col space-y-3">
+                <a href="#home" class="text-gray-700 hover:text-rose-pink transition-colors py-2">首页</a>
+                <a href="#flowers" class="text-gray-700 hover:text-rose-pink transition-colors py-2">花品</a>
+                <a href="#story" class="text-gray-700 hover:text-rose-pink transition-colors py-2">故事</a>
+                <a href="#process" class="text-gray-700 hover:text-rose-pink transition-colors py-2">订花</a>
+                <a href="#reviews" class="text-gray-700 hover:text-rose-pink transition-colors py-2">反馈</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- 主视觉区域 -->
+    <section id="home" class="pt-24 pb-16 md:pt-32 md:pb-24 relative overflow-hidden">
+        <div class="container mx-auto px-4 flex flex-col md:flex-row items-center">
+            <div class="md:w-1/2 mb-10 md:mb-0" data-aos="fade-right" data-aos-duration="1000">
+                <h1 class="text-4xl md:text-5xl lg:text-6xl font-bold text-gray-800 mb-4 text-shadow-sm">
+                    把日常，<br>
+                    <span class="text-rose-pink">过成一束花的样子</span>
+                </h1>
+                <p class="text-lg md:text-xl text-gray-600 mb-8 max-w-lg">
+                    为生活，留一份温柔。我们用手工花艺，为您的日常增添诗意，为特殊时刻创造永恒记忆。
+                </p>
+                <div class="flex flex-col sm:flex-row space-y-4 sm:space-y-0 sm:space-x-4">
+                    <button class="btn-primary px-8 py-3 rounded-full font-medium text-lg shadow-soft floating-btn" onclick="copyWechat()">
+                        <i class="fa fa-weixin mr-2"></i> 添加花艺师微信
+                    </button>
+                    <button class="btn-secondary px-8 py-3 rounded-full font-medium text-lg">
+                        了解更多
+                    </button>
+                </div>
+            </div>
+            <div class="md:w-1/2 relative" data-aos="fade-left" data-aos-duration="1000">
+                <img src="https://p3-flow-imagex-sign.byteimg.com/tos-cn-i-a9rns2rl98/rc/pc/super_tool/aa345d7622de46d78ce6e5a4a9e5ed17~tplv-a9rns2rl98-image.image?rcl=202601081525282FC443CBBB6C9DB20E62&rk3s=8e244e95&rrcfp=f06b921b&x-expires=1770449199&x-signature=g42aomaK2RsvqEuHMBx1Kb6hHRM%3D" 
+                     alt="法式乡村风花店" 
+                     class="w-full h-auto rounded-lg shadow-xl">
+                <div class="absolute -bottom-6 -left-6 bg-white p-4 rounded-lg shadow-soft hidden md:block">
+                    <p class="text-rose-pink font-cursive text-xl">每一束花，都是生活的诗</p>
+                </div>
+            </div>
+        </div>
+        <div class="absolute -bottom-10 -right-10 w-40 h-40 bg-rose-pink/10 rounded-full blur-3xl"></div>
+        <div class="absolute -top-10 -left-10 w-40 h-40 bg-mist-green/20 rounded-full blur-3xl"></div>
+    </section>
+
+    <!-- 花品展示区 -->
+    <section id="flowers" class="py-16 md:py-24 bg-white clip-path-slant">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-12" data-aos="fade-up">
+                <h2 class="text-3xl md:text-4xl font-bold text-gray-800 mb-4">我们的花品</h2>
+                <p class="text-gray-600 max-w-2xl mx-auto">精选当季花材，每一束都凝聚着我们对自然与美的理解，为您的生活带来芬芳与色彩。</p>
+            </div>
+            
+            <div class="masonry-container">
+                <!-- 日常花束 -->
+                <div class="masonry-item flower-card bg-cream rounded-lg overflow-hidden shadow-soft" data-aos="fade-up" data-aos-delay="100">
+                    <img src="https://p26-doubao-search-sign.byteimg.com/tos-cn-i-be4g95zd3a/945796749762363400~tplv-be4g95zd3a-image.jpeg?lk3s=feb11e32&x-expires=1783409141&x-signature=w9dh1I6uX2MiD%2FaYASgLA%2BTYr40%3D" 
+                         alt="日常花束" 
+                         class="w-full h-auto">
+                    <div class="p-4">
+                        <h3 class="text-xl font-bold text-gray-800 mb-2">晨雾</h3>
+                        <p class="text-gray-600 mb-3">温柔的白玫瑰与粉玫瑰交织，如同清晨的第一缕阳光，温暖而清新。</p>
+                        <p class="text-rose-pink font-medium">适合：送给自己 / 办公室 / 周末客厅</p>
+                    </div>
+                </div>
+                
+                <!-- 节日花礼 -->
+                <div class="masonry-item flower-card bg-cream rounded-lg overflow-hidden shadow-soft" data-aos="fade-up" data-aos-delay="200">
+                    <img src="https://p11-doubao-search-sign.byteimg.com/labis/ff8ae15c67465e1da65f14b5238dd063~tplv-be4g95zd3a-image.jpeg?lk3s=feb11e32&x-expires=1783409141&x-signature=UiBS%2B%2FuiQulBxBM0Ry5tqwh0G4c%3D" 
+                         alt="节日花礼" 
+                         class="w-full h-auto">
+                    <div class="p-4">
+                        <h3 class="text-xl font-bold text-gray-800 mb-2">金色时光</h3>
+                        <p class="text-gray-600 mb-3">香槟玫瑰与白色洋桔梗的优雅组合，为特别的日子增添珍贵回忆。</p>
+                        <p class="text-rose-pink font-medium">适合：生日 / 纪念日 / 送给她</p>
+                    </div>
+                </div>
+                
+                <!-- 家居瓶插 -->
+                <div class="masonry-item flower-card bg-cream rounded-lg overflow-hidden shadow-soft" data-aos="fade-up" data-aos-delay="300">
+                    <img src="https://p26-doubao-search-sign.byteimg.com/tos-cn-i-be4g95zd3a/1001315807838863449~tplv-be4g95zd3a-image.jpeg?lk3s=feb11e32&x-expires=1783409141&x-signature=c%2FNUAEs75PqS0Mk1PGOni7JPo1k%3D" 
+                         alt="家居瓶插" 
+                         class="w-full h-auto">
+                    <div class="p-4">
+                        <h3 class="text-xl font-bold text-gray-800 mb-2">田野风</h3>
+                        <p class="text-gray-600 mb-3">清新的白色小花与绿叶，为家居空间带来自然野趣，简单而美好。</p>
+                        <p class="text-rose-pink font-medium">适合：餐桌 / 窗台 / 送给自己</p>
+                    </div>
+                </div>
+                
+                <!-- 日常花束2 -->
+                <div class="masonry-item flower-card bg-cream rounded-lg overflow-hidden shadow-soft" data-aos="fade-up" data-aos-delay="400">
+                    <img src="https://p26-doubao-search-sign.byteimg.com/tos-cn-i-be4g95zd3a/900060201372090450~tplv-be4g95zd3a-image.jpeg?lk3s=feb11e32&x-expires=1783409141&x-signature=7Do6PNBu2TALodFeWigwVjoE3S0%3D" 
+                         alt="日常花束" 
+                         class="w-full h-auto">
+                    <div class="p-4">
+                        <h3 class="text-xl font-bold text-gray-800 mb-2">炽热爱恋</h3>
+                        <p class="text-gray-600 mb-3">红玫瑰与白色满天星的经典搭配，热烈而纯粹，传递最真挚的情感。</p>
+                        <p class="text-rose-pink font-medium">适合：情人节 / 纪念日 / 表达爱意</p>
+                    </div>
+                </div>
+                
+                <!-- 节日花礼2 -->
+                <div class="masonry-item flower-card bg-cream rounded-lg overflow-hidden shadow-soft" data-aos="fade-up" data-aos-delay="500">
+                    <img src="https://p3-doubao-search-sign.byteimg.com/labis/image/901fb525f29341c669ccbdfa72459706~tplv-be4g95zd3a-image.jpeg?lk3s=feb11e32&x-expires=1783409141&x-signature=2JcjFCv3tUaffB2%2FwoHjTuTIEnE%3D" 
+                         alt="节日花礼" 
+                         class="w-full h-auto">
+                    <div class="p-4">
+                        <h3 class="text-xl font-bold text-gray-800 mb-2">梦幻花园</h3>
+                        <p class="text-gray-600 mb-3">粉色与蓝色的创意搭配，如同童话般梦幻，为特别的日子增添惊喜。</p>
+                        <p class="text-rose-pink font-medium">适合：生日 / 毕业 / 闺蜜礼物</p>
+                    </div>
+                </div>
+                
+                <!-- 小型花艺 -->
+                <div class="masonry-item flower-card bg-cream rounded-lg overflow-hidden shadow-soft" data-aos="fade-up" data-aos-delay="600">
+                    <img src="https://p11-doubao-search-sign.byteimg.com/labis/e062531d947c89340cbe9e77079f500b~tplv-be4g95zd3a-image.jpeg?lk3s=feb11e32&x-expires=1783409141&x-signature=ZFLwSH2zjil4jHgZ2XnhmgnFTkA%3D" 
+                         alt="小型花艺" 
+                         class="w-full h-auto">
+                    <div class="p-4">
+                        <h3 class="text-xl font-bold text-gray-800 mb-2">手提花园</h3>
+                        <p class="text-gray-600 mb-3">精致的手提花篮，小巧而精致，适合各种场合，随时带来惊喜。</p>
+                        <p class="text-rose-pink font-medium">适合：探望 / 乔迁 / 特别惊喜</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="text-center mt-12">
+                <button class="btn-primary px-8 py-3 rounded-full font-medium text-lg shadow-soft" onclick="copyWechat()">
+                    <i class="fa fa-shopping-basket mr-2"></i> 我想订一束花
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- 花店故事 & 花艺师介绍 -->
+    <section id="story" class="py-16 md:py-24 bg-cream">
+        <div class="container mx-auto px-4">
+            <div class="flex flex-col md:flex-row items-center gap-12">
+                <div class="md:w-1/2" data-aos="fade-right">
+                    <img src="https://p3-doubao-search-sign.byteimg.com/tos-cn-i-be4g95zd3a/979784080221929490~tplv-be4g95zd3a-image.jpeg?lk3s=feb11e32&x-expires=1783409156&x-signature=A%2Ft%2B4cRwdTjDtPaBf%2FASX2T9%2FvQ%3D" 
+                         alt="花艺师工作照" 
+                         class="w-full h-auto rounded-lg shadow-xl">
+                </div>
+                <div class="md:w-1/2" data-aos="fade-left">
+                    <h2 class="text-3xl md:text-4xl font-bold text-gray-800 mb-6 handwritten-line inline-block">关于花时间</h2>
+                    <div class="space-y-4 text-gray-700">
+                        <p>你好，我是小棠，花时间的创始人兼花艺师。</p>
+                        <p>五年前，我放弃了城市里的白领工作，回到家乡，在老城区的一条小街上开了这家小花店。</p>
+                        <p>我相信，花不只是礼物，更是一种生活态度。每一束花的背后，都有一个故事，一份情感，一种对美好生活的向往。</p>
+                        <p>在花时间，我们坚持手工制作每一束花，从花材的选择到搭配，都倾注了我们对自然与美的理解。我们希望，通过花，让更多人感受到生活的温柔与诗意。</p>
+                        <p class="font-cursive text-rose-pink text-xl mt-6">"让每一个平凡的日子，都因为花的存在而变得不同。"</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="mt-20 grid grid-cols-1 md:grid-cols-3 gap-8">
+                <div class="bg-white p-6 rounded-lg shadow-soft text-center" data-aos="fade-up" data-aos-delay="100">
+                    <div class="w-16 h-16 bg-rose-pink/10 rounded-full flex items-center justify-center mx-auto mb-4">
+                        <i class="fa fa-leaf text-rose-pink text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-800 mb-3">精选花材</h3>
+                    <p class="text-gray-600">我们只选用当季新鲜花材，从源头保证花束的品质与花期。</p>
+                </div>
+                
+                <div class="bg-white p-6 rounded-lg shadow-soft text-center" data-aos="fade-up" data-aos-delay="200">
+                    <div class="w-16 h-16 bg-rose-pink/10 rounded-full flex items-center justify-center mx-auto mb-4">
+                        <i class="fa fa-paint-brush text-rose-pink text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-800 mb-3">手工制作</h3>
+                    <p class="text-gray-600">每一束花都是我们用心创作的作品，独一无二，充满温度。</p>
+                </div>
+                
+                <div class="bg-white p-6 rounded-lg shadow-soft text-center" data-aos="fade-up" data-aos-delay="300">
+                    <div class="w-16 h-16 bg-rose-pink/10 rounded-full flex items-center justify-center mx-auto mb-4">
+                        <i class="fa fa-heart text-rose-pink text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-800 mb-3">情感传递</h3>
+                    <p class="text-gray-600">我们相信，花是情感的载体，每一束花都承载着特殊的意义。</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 订花方式说明 -->
+    <section id="process" class="py-16 md:py-24 bg-white">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-16" data-aos="fade-up">
+                <h2 class="text-3xl md:text-4xl font-bold text-gray-800 mb-4">如何订花</h2>
+                <p class="text-gray-600 max-w-2xl mx-auto">简单四步，为您的生活增添芬芳与色彩。我们的花艺师将全程为您提供专业建议，确保每一束花都符合您的期望。</p>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+                <!-- 步骤1 -->
+                <div class="bg-cream p-6 rounded-lg shadow-soft relative" data-aos="fade-up" data-aos-delay="100">
+                    <div class="w-12 h-12 bg-rose-pink rounded-full flex items-center justify-center absolute -top-6 left-1/2 transform -translate-x-1/2">
+                        <span class="text-white font-bold">1</span>
+                    </div>
+                    <div class="text-center pt-6">
+                        <img src="https://p26-doubao-search-sign.byteimg.com/labis/95f8b077fc1eb0670b0f3e0ae73ddb13~tplv-be4g95zd3a-image.jpeg?lk3s=feb11e32&x-expires=1783409141&x-signature=snMyrb7oDRXEKms1QvC2r6Cd32k%3D" 
+                             alt="加微信沟通需求" 
+                             class="w-32 h-32 object-cover rounded-full mx-auto mb-4">
+                        <h3 class="text-xl font-bold text-gray-800 mb-3">加微信沟通需求</h3>
+                        <p class="text-gray-600">告诉我们您的预算、用途和喜好，我们将为您提供专业建议。</p>
+                    </div>
+                </div>
+                
+                <!-- 步骤2 -->
+                <div class="bg-cream p-6 rounded-lg shadow-soft relative" data-aos="fade-up" data-aos-delay="200">
+                    <div class="w-12 h-12 bg-rose-pink rounded-full flex items-center justify-center absolute -top-6 left-1/2 transform -translate-x-1/2">
+                        <span class="text-white font-bold">2</span>
+                    </div>
+                    <div class="text-center pt-6">
+                        <img src="https://p3-doubao-search-sign.byteimg.com/tos-cn-i-be4g95zd3a/2281943646538432534~tplv-be4g95zd3a-image.jpeg?lk3s=feb11e32&x-expires=1783409156&x-signature=C0t8k9T9mtmxfS7M841LkUTN5ZI%3D" 
+                             alt="确认预算与风格" 
+                             class="w-32 h-32 object-cover rounded-full mx-auto mb-4">
+                        <h3 class="text-xl font-bold text-gray-800 mb-3">确认预算与风格</h3>
+                        <p class="text-gray-600">根据您的需求，我们将为您推荐合适的花材和风格。</p>
+                    </div>
+                </div>
+                
+                <!-- 步骤3 -->
+                <div class="bg-cream p-6 rounded-lg shadow-soft relative" data-aos="fade-up" data-aos-delay="300">
+                    <div class="w-12 h-12 bg-rose-pink rounded-full flex items-center justify-center absolute -top-6 left-1/2 transform -translate-x-1/2">
+                        <span class="text-white font-bold">3</span>
+                    </div>
+                    <div class="text-center pt-6">
+                        <img src="https://p11-doubao-search-sign.byteimg.com/tos-cn-i-be4g95zd3a/995323993445761160~tplv-be4g95zd3a-image.jpeg?lk3s=feb11e32&x-expires=1783409156&x-signature=UkGJb4QK%2FiIf3OIjvblULeFb6cI%3D" 
+                             alt="花艺师搭配 & 发图确认" 
+                             class="w-32 h-32 object-cover rounded-full mx-auto mb-4">
+                        <h3 class="text-xl font-bold text-gray-800 mb-3">花艺师搭配 & 发图确认</h3>
+                        <p class="text-gray-600">我们的花艺师将根据确认的方案，精心制作并发送实图确认。</p>
+                    </div>
+                </div>
+                
+                <!-- 步骤4 -->
+                <div class="bg-cream p-6 rounded-lg shadow-soft relative" data-aos="fade-up" data-aos-delay="400">
+                    <div class="w-12 h-12 bg-rose-pink rounded-full flex items-center justify-center absolute -top-6 left-1/2 transform -translate-x-1/2">
+                        <span class="text-white font-bold">4</span>
+                    </div>
+                    <div class="text-center pt-6">
+                        <img src="https://p3-doubao-search-sign.byteimg.com/tos-cn-i-be4g95zd3a/1060786562132213765~tplv-be4g95zd3a-image.jpeg?lk3s=feb11e32&x-expires=1783409156&x-signature=pPHQMvfo%2FahJ2VvXKugd0q%2FN63c%3D" 
+                             alt="同城配送 / 到店自取" 
+                             class="w-32 h-32 object-cover rounded-full mx-auto mb-4">
+                        <h3 class="text-xl font-bold text-gray-800 mb-3">同城配送 / 到店自取</h3>
+                        <p class="text-gray-600">确认无误后，我们将安排同城配送或您可选择到店自取。</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="text-center mt-12">
+                <button class="btn-primary px-8 py-3 rounded-full font-medium text-lg shadow-soft" onclick="copyWechat()">
+                    <i class="fa fa-weixin mr-2"></i> 立即联系花艺师
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- 用户反馈 & 实拍返图 -->
+    <section id="reviews" class="py-16 md:py-24 bg-cream">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-16" data-aos="fade-up">
+                <h2 class="text-3xl md:text-4xl font-bold text-gray-800 mb-4">顾客反馈</h2>
+                <p class="text-gray-600 max-w-2xl mx-auto">每一份反馈都是我们前进的动力，感谢每一位选择花时间的顾客，让我们一起创造更多美好的回忆。</p>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- 反馈1 -->
+                <div class="bg-white p-6 rounded-lg shadow-soft" data-aos="fade-up" data-aos-delay="100">
+                    <div class="flex items-center mb-4">
+                        <img src="https://p11-doubao-search-sign.byteimg.com/tos-cn-i-be4g95zd3a/1061261568335282316~tplv-be4g95zd3a-image.jpeg?lk3s=feb11e32&x-expires=1783409156&x-signature=HRBvclKXwKP6vAf3YlcIUvWCCME%3D" 
+                             alt="顾客返图" 
+                             class="w-16 h-16 object-cover rounded-full mr-4">
+                        <div>
+                            <h4 class="font-bold text-gray-800">李小姐</h4>
+                            <p class="text-gray-500 text-sm">生日花束</p>
+                        </div>
+                    </div>
+                    <p class="text-gray-600 italic">"收到花的那一刻真的太惊喜了！和图片一样好看，甚至比想象中更温柔。花的新鲜度也很好，花期比预期的长很多。"</p>
+                    <div class="mt-4 flex">
+                        <i class="fa fa-heart text-rose-pink"></i>
+                        <i class="fa fa-heart text-rose-pink"></i>
+                        <i class="fa fa-heart text-rose-pink"></i>
+                        <i class="fa fa-heart text-rose-pink"></i>
+                        <i class="fa fa-heart text-rose-pink"></i>
+                    </div>
+                </div>
+                
+                <!-- 反馈2 -->
+                <div class="bg-white p-6 rounded-lg shadow-soft" data-aos="fade-up" data-aos-delay="200">
+                    <div class="flex items-center mb-4">
+                        <img src="https://p26-doubao-search-sign.byteimg.com/tos-cn-i-be4g95zd3a/1013183223265755209~tplv-be4g95zd3a-image.jpeg?lk3s=feb11e32&x-expires=1783409156&x-signature=lOMo6aGIZBayZ4e1m5iyUDBaljc%3D" 
+                             alt="顾客返图" 
+                             class="w-16 h-16 object-cover rounded-full mr-4">
+                        <div>
+                            <h4 class="font-bold text-gray-800">王女士</h4>
+                            <p class="text-gray-500 text-sm">纪念日花束</p>
+                        </div>
+                    </div>
+                    <p class="text-gray-600 italic">"花艺师真的很用心，根据我的需求推荐了很适合的花材。男朋友看到也很喜欢，说比他以前买的花束有品味多了。"</p>
+                    <div class="mt-4 flex">
+                        <i class="fa fa-heart text-rose-pink"></i>
+                        <i class="fa fa-heart text-rose-pink"></i>
+                        <i class="fa fa-heart text-rose-pink"></i>
+                        <i class="fa fa-heart text-rose-pink"></i>
+                        <i class="fa fa-heart text-rose-pink"></i>
+                    </div>
+                </div>
+                
+                <!-- 反馈3 -->
+                <div class="bg-white p-6 rounded-lg shadow-soft" data-aos="fade-up" data-aos-delay="300">
+                    <div class="flex items-center mb-4">
+                        <img src="https://p3-doubao-search-sign.byteimg.com/tos-cn-i-6w9my0ksvp/7e727b5657484ae697c3dcd541f1cb89~tplv-be4g95zd3a-image.jpeg?lk3s=feb11e32&x-expires=1783409156&x-signature=hw3Skkn7Sf7M%2BPPvSSChM9nvKzU%3D" 
+                             alt="顾客返图" 
+                             class="w-16 h-16 object-cover rounded-full mr-4">
+                        <div>
+                            <h4 class="font-bold text-gray-800">张女士</h4>
+                            <p class="text-gray-500 text-sm">家居瓶插</p>
+                        </div>
+                    </div>
+                    <p class="text-gray-600 italic">"放在客厅的花瓶每天都能带来好心情，花艺师的搭配很有品味，朋友来家里做客都夸好看。已经是第三次购买了，每次都很满意。"</p>
+                    <div class="mt-4 flex">
+                        <i class="fa fa-heart text-rose-pink"></i>
+                        <i class="fa fa-heart text-rose-pink"></i>
+                        <i class="fa fa-heart text-rose-pink"></i>
+                        <i class="fa fa-heart text-rose-pink"></i>
+                        <i class="fa fa-heart text-rose-pink"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 底部联系与行动引导 -->
+    <footer class="bg-white py-12">
+        <div class="container mx-auto px-4">
+            <div class="flex flex-col md:flex-row justify-between items-center">
+                <div class="mb-8 md:mb-0">
+                    <h3 class="text-2xl font-cursive text-rose-pink font-bold mb-2">花时间</h3>
+                    <p class="text-gray-600">让每一个平凡的日子，都因为花的存在而变得不同。</p>
+                </div>
+                
+                <div class="text-center md:text-right">
+                    <p class="text-gray-700 mb-2"><i class="fa fa-map-marker text-rose-pink mr-2"></i> 城市：杭州市西湖区</p>
+                    <p class="text-gray-700 mb-2"><i class="fa fa-clock-o text-rose-pink mr-2"></i> 营业时间：9:00-18:00</p>
+                    <p class="text-gray-700 mb-2"><i class="fa fa-weixin text-rose-pink mr-2"></i> 微信号：<span id="wechat-id" class="font-medium">huashijian2023</span></p>
+                    <p class="text-gray-700"><i class="fa fa-truck text-rose-pink mr-2"></i> 同城配送：2小时内送达</p>
+                </div>
+            </div>
+            
+            <div class="border-t border-gray-200 mt-8 pt-8 text-center text-gray-500">
+                <p>&copy; 2026 花时间花艺. 保留所有权利.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- 移动端悬浮按钮 -->
+    <div class="fixed bottom-6 right-6 md:hidden z-50">
+        <button class="bg-rose-pink text-white w-14 h-14 rounded-full shadow-lg flex items-center justify-center floating-btn" onclick="copyWechat()">
+            <i class="fa fa-weixin text-2xl"></i>
+        </button>
+    </div>
+
+    <!-- 复制提示 -->
+    <div id="toast" class="toast">已复制微信号，微信搜索即可联系</div>
+
+    <script>
+        // 初始化AOS动画库
+        document.addEventListener('DOMContentLoaded', function() {
+            AOS.init({
+                duration: 800,
+                once: true
+            });
+            
+            // 移动端菜单切换
+            const menuToggle = document.getElementById('menu-toggle');
+            const mobileMenu = document.getElementById('mobile-menu');
+            
+            menuToggle.addEventListener('click', function() {
+                mobileMenu.classList.toggle('hidden');
+            });
+            
+            // 点击移动端菜单项后关闭菜单
+            const mobileMenuItems = mobileMenu.querySelectorAll('a');
+            mobileMenuItems.forEach(item => {
+                item.addEventListener('click', function() {
+                    mobileMenu.classList.add('hidden');
+                });
+            });
+        });
+        
+        // 复制微信号功能
+        function copyWechat() {
+            const wechatId = document.getElementById('wechat-id').textContent;
+            navigator.clipboard.writeText(wechatId).then(function() {
+                // 显示提示
+                const toast = document.getElementById('toast');
+                toast.classList.add('show');
+                
+                // 3秒后隐藏提示
+                setTimeout(function() {
+                    toast.classList.remove('show');
+                }, 3000);
+            }).catch(function(err) {
+                console.error('复制失败:', err);
+            });
+        }
+    </script>
+</body>
+</html>
